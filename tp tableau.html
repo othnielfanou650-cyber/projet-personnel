@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Tableau N°1 - Version Finale</title>
+    <style>
+        /* Centrage du tableau sur la page */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+            margin: 0;
+        }
+
+        /* Conteneur principal */
+        .wrapper {
+            text-align: center;
+        }
+
+        /* Style du titre "tableau N°1" */
+        .title {
+            font-family: 'Courier New', cursive, sans-serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Style de la structure du tableau */
+        table {
+            border-collapse: collapse;
+            width: 350px;
+            height: 420px;
+            /* Bordure extérieure DOUBLE, ÉPAISSE et JAUNE */
+            border: 8px double #FFD700; 
+            background-color: #fff;
+        }
+
+        /* Style des cellules intérieures */
+        td {
+            border: 3px double #FFD700; /* Lignes intérieures un peu plus fines */
+            text-align: center;
+            vertical-align: middle;
+            font-size: 18px;
+            padding: 10px;
+            position: relative; /* Nécessaire pour les positionnements absolus internes */
+            overflow: hidden;   /* Évite que les textes obliques dépassent des cases */
+        }
+
+        /* EPAC : Aligné verticalement (de bas en haut) */
+        .epac-cell {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Flash : Texte oblique */
+        .flash-cell {
+            writing-mode: vertical-rl;
+            transform: rotate(-145deg); /* Angle oblique */
+            font-family: 'Courier New', cursive, sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            display: inline-block;
+        }
+
+        /* ENEAM : En bleu et gras */
+        .eneam-style {
+            color: #0000FF; /* Bleu */
+            font-weight: bold;
+            font-size: 28px;
+            letter-spacing: 3px;
+        }
+
+        /* IG : Oblique avec fond bleu ciel */
+        .ig-cell {
+            background-color: #87CEEB; /* Bleu ciel */
+        }
+        .ig-text {
+            font-size: 26px;
+            font-weight: bold;
+            transform: rotate(-25deg); /* Oblique */
+            display: inline-block;
+        }
+
+        /* Claude : Style manuscrit */
+        .claude-style {
+            font-family: 'Courier New', cursive, sans-serif;
+            font-size: 22px;
+        }
+
+        /* Programmation : Oblique étiré sur toute la diagonale de sa case */
+        .prog-text {
+            font-family: 'Courier New', cursive, sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+            transform: rotate(-12deg); /* Angle ajusté pour faire la diagonale de la longue case */
+            white-space: nowrap;
+        }
+
+        /* IA : Rouge et clignotant */
+        .ia-flash {
+            color: #0c0c0c; /* Rouge */
+            font-weight: bold;
+            font-size: 26px;
+            animation: clignote 0.8s infinite alternate;
+        }
+
+        /* Animation du clignotement */
+        @keyframes clignote {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="title">tableau N°1</div>
+
+        <table>
+            <tr>
+                <td rowspan="2" class="epac-cell" style="width: 20%;">EPAC</td>
+                <td colspan="2" class="eneam-style" style="height: 15%;">ENEAM</td>
+            </tr>
+
+            <tr>
+                <td rowspan="2" class="ig-cell" style="width: 40px;">
+                    <span class="ig-text">IG</span>
+                </td>
+                <td class="ia-flash" style="height: 35%; width: 40%;">IA</td>
+            </tr>
+
+            <tr>
+                <td rowspan="2" style="height: 25%;">
+                    <span class="flash-cell">Flash</span>
+                </td>
+                <td class="claude-style">claude</td>
+            </tr>
+
+            <tr>
+                <td colspan="2" style="height: 15%;">
+                    <span class="prog-text">Programmation</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

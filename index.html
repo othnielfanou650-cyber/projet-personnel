@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Site Web Moderne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COULEURS --- */
+        :root {
+            --bg-color: #fcf6f0;       /* Fond beige très doux */
+            --panel-bg: #ffffff;       /* Fond des blocs (blanc pur) */
+            --text-dark: #3e2723;      /* Marron très foncé pour le texte */
+            --accent-gold: #b38f4f;    /* Doré élégant */
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Ombre légère moderne */
+        }
+
+        /* --- SQUELETTE DE LA PAGE --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Évite les doubles barres de défilement globales */
+        }
+
+        /* --- EN-TÊTE (HEADER) --- */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-bg);
+            padding: 15px 30px;
+            height: 15vh;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        .header-logo {
+            height: 100%;
+            max-width: 15%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* --- CORPS PRINCIPAL (MIDDLE) --- */
+        .main-container {
+            display: flex;
+            flex: 1;
+            height: 70vh;
+        }
+
+        /* Menu de gauche */
+        .sidebar-menu {
+            width: 20%;
+            background: var(--panel-bg);
+            border-right: 1px solid rgba(0,0,0,0.05);
+            box-shadow: var(--shadow);
+            z-index: 5;
+        }
+
+        /* Zone de contenu dynamique */
+        .content-area {
+            width: 80%;
+            background: var(--bg-color);
+            padding: 10px;
+        }
+
+        /* Style des IFRAMES (remplaçants des frames) */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px; /* Coins arrondis élégants */
+            background: white;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* --- PIED DE PAGE (FOOTER) --- */
+        .main-footer {
+            height: 15vh;
+            background: var(--panel-bg);
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 40px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #6d4c41;
+            max-width: 900px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .thanks {
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-logo">
+            <img src="C:\Users\lenovo\TP1_WebDesign\logo-eneam.png.jpg" alt="Logo ENEAM">
+        </div>
+        <h1 class="header-title">Bienvenue dans mon site web</h1>
+        <div class="header-logo">
+            <img src="C:\Users\lenovo\TP1_WebDesign\logo-uac.png.jpg" alt="Logo UAC">
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar-menu">
+            <iframe src="file:///C:/Users/lenovo/page%202.html"></iframe>
+        </aside>
+
+        <main class="content-area">
+            <iframe src="file:///C:/Users/lenovo/page1.html" name="Othniel"></iframe>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <p class="quote">
+            « La vie n'est pas un problème à résoudre, mais une réalité dont il faut faire l'expérience. 
+            Ne cherche pas le chemin du bonheur, car le bonheur, c'est le chemin lui-même. 
+            Avance avec audace, crée tes propres règles, apprécie chaque petit détour, et surtout, 
+            garde toujours cette curiosité qui te pousse à explorer de nouveaux horizons. »
+        </p>
+        <p class="thanks">Merci d'avoir visité mon site web !</p>
+    </footer>
+
+</body>
+</html>

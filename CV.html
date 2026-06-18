@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - FANOU Othniel</title>
+    <style>
+        /* Design Moderne & Professionnel */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333333;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        /* Conteneur principal du CV */
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            display: table;
+            width: 100%;
+        }
+
+        /* En-tête / Header avec un joli dégradé bleu */
+        .cv-header {
+            display: table-row;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+        }
+
+        .header-content {
+            display: table-cell;
+            padding: 40px;
+            vertical-align: middle;
+        }
+
+        .header-main {
+            display: table;
+            width: 100%;
+        }
+
+        .header-text {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        .header-photo-container {
+            display: table-cell;
+            width: 140px;
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        .cv-header h1 {
+            font-size: 28pt;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .cv-header .subtitle {
+            font-size: 14pt;
+            color: #e0e6ed;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .cv-header .meta-info {
+            font-size: 10.5pt;
+            color: #cbd5e1;
+        }
+
+        .cv-header .meta-info span {
+            margin-right: 20px;
+        }
+
+        /* Design de ta Photo de profil en cercle parfait */
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Structure en 2 colonnes */
+        .cv-body {
+            display: table-row;
+        }}
+
+        .cv-columns-wrapper {
+            display: table-cell;
+            width: 100%;
+        }
+
+        .cv-table-layout {
+            display: table;
+            width: 100%;
+        }
+
+        /* Colonne Gauche (Formations & Objectif) */
+        .main-column {
+            display: table-cell;
+            width: 63%;
+            padding: 40px 30px 40px 40px;
+            vertical-align: top;
+        }
+
+        /* Colonne Droite / Sidebar (Compétences, Qualités, etc.) */
+        .sidebar-column {
+            display: table-cell;
+            width: 37%;
+            background-color: #f8fafc;
+            padding: 40px 40px 40px 30px;
+            vertical-align: top;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        /* Titres des Sections */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 14pt;
+            color: #1e3c72;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .sidebar-column .section-title {
+            border-bottom: 2px solid #64748b;
+            color: #334155;
+        }
+
+        .objective-text {
+            font-size: 10.5pt;
+            color: #4a5568;
+            text-align: justify;
+        }
+
+        /* Éléments de Formation */
+        .education-item {
+            margin-bottom: 20px;
+        }
+
+        .education-title {
+            font-size: 11.5pt;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .education-institution {
+            font-size: 10pt;
+            color: #3b82f6;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .education-date {
+            font-size: 9.5pt;
+            color: #64748b;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        .education-desc {
+            font-size: 10pt;
+            color: #475569;
+        }
+
+        /* Groupes de compétences */
+        .skill-group {
+            margin-bottom: 20px;
+        }
+
+        .skill-group-title {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 9.5pt;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            font-size: 10pt;
+            color: #475569;
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .skill-list li::before {
+            content: "•";
+            color: #f6ea3bd3;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .sidebar-column .skill-list li::before {
+            color: #64748b;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            font-size: 10pt;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .info-list strong {
+            color: #1e293b;
+        }
+
+        /* Version Mobile / Écrans tactiles */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .cv-container, .cv-header, .cv-body, .cv-columns-wrapper, .cv-table-layout, .main-column, .sidebar-column, .header-content, .header-main, .header-text, .header-photo-container {
+                display: block !important;
+                width: 100% !important;
+                border: none !important;
+            }
+            .header-photo-container { text-align: center; margin-top: 20px; }
+            .main-column, .sidebar-column { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-container">
+        <!-- En-tête -->
+        <div class="cv-header">
+            <div class="header-content">
+                <div class="header-main">
+                    <div class="header-text">
+                        <h1>FANOU Othniel</h1>
+                        <div class="subtitle">Étudiant en Informatique de Gestion</div>
+                        <div class="meta-info">
+                            <span>📍 Cotonou, Bénin</span>
+                            <span>🎓 ENEAM - Gbègamey</span>
+                        </div>
+                    </div>
+                    <div class="header-photo-container">
+                        <!-- Ta photo est intégrée automatiquement dans le fichier généré au dessus -->
+                        <img src="c:\Users\lenovo\Documents\BUREAUTIQUE\Screenshot_2026-04-22-13-33-12-675_com.miui.gallery.jpg" alt="FANOU Othniel" class="profile-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Corps du CV -->
+        <div class="cv-body">
+            <div class="cv-columns-wrapper">
+                <div class="cv-table-layout">
+                    
+                    <!-- Colonne Principale (Gauche) -->
+                    <div class="main-column">
+                        
+                        <div class="section">
+                            <div class="section-title">Objectif Professionnel</div>
+                            <div class="objective-text">
+                                Étudiant motivé en première année de Licence en Informatique de Gestion à l'ENEAM, je suis à la recherche d'un stage afin d'appliquer mes compétences techniques, d'approfondir mon expérience professionnelle et de contribuer activement aux projets d'une structure dynamique.
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Formation</div>
+                            
+                            <div class="education-item">
+                                <div class="education-title">Licence en Informatique de Gestion (IG1)</div>
+                                <div class="education-institution">ENEAM – École Nationale d'Économie Appliquée et de Management, Gbègamey</div>
+                                <div class="education-date">2025 – En cours</div>
+                                <div class="education-desc">Spécialisation : systèmes d'information, programmation, mathématiques appliquées, gestion.</div>
+                            </div>
+
+                            <div class="education-item">
+                                <div class="education-title">Baccalauréat (Série D)</div>
+                                <div class="education-institution">Bénin</div>
+                                <div class="education-date">2025</div>
+                            </div>
+
+                            <div class="education-item">
+                                <div class="education-title">BEPC</div>
+                                <div class="education-institution">Bénin</div>
+                                <div class="education-date">2021</div>
+                            </div>
+
+                            <div class="education-item">
+                                <div class="education-title">CEP (Certificat d'Études Primaires)</div>
+                                <div class="education-institution">Bénin</div>
+                                <div class="education-date">2018</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Colonne Latérale (Droite) -->
+                    <div class="sidebar-column">
+                        
+                        <div class="section">
+                            <div class="section-title">Compétences</div>
+                            
+                            <div class="skill-group">
+                                <div class="skill-group-title">Systèmes & Admin</div>
+                                <ul class="skill-list">
+                                    <li>Linux (Terminal, bash, permissions, processus)</li>
+                                </ul>
+                            </div>
+
+                            <div class="skill-group">
+                                <div class="skill-group-title">Développement & Web</div>
+                                <ul class="skill-list">
+                                    <li>Python (Bases, scripts)</li>
+                                    <li>HTML / CSS (Responsive)</li>
+                                    <li>WordPress, Bootstrap</li>
+                                </ul>
+                            </div>
+
+                            <div class="skill-group">
+                                <div class="skill-group-title">Outils & Réseaux</div>
+                                <ul class="skill-list">
+                                    <li>Microsoft Office</li>
+                                    <li>Architecture & Réseaux</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Qualités</div>
+                            <ul class="skill-list">
+                                <li>Très sociable, travail d'équipe</li>
+                                <li>Bonne capacité d'adaptation</li>
+                                <li>Rigoureux et organisé</li>
+                                <li>Curieux et sens de l'initiative</li>
+                            </ul>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Langues</div>
+                            <ul class="info-list">
+                                <li><strong>Français :</strong> Courant</li>
+                                <li><strong>Anglais :</strong> Intermédiaire (Technique)</li>
+                            </ul>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Intérêts</div>
+                            <ul class="info-list">
+                                <li>Développement logiciel</li>
+                                <li>Veille (Cyber, Linux)</li>
+                                <li>Mathématiques</li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

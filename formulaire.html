@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire d'Inscription Premium</title>
+    <style>
+        /* Réinitialisation globale */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body 
+        {
+            /* Filtre de couleur transparent */
+            background: linear-gradient(135deg, rgba(30, 50, 90, 0.65) 0%, rgba(60, 30, 90, 0.75) 100%), 
+                        url('fond.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* Style Glassmorphism pour le formulaire */
+        .form-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            color: #ffffff;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Organisation des groupes */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group.row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group.row .col {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Inputs, select et textarea stylisés pour le thème sombre/translucide */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            font-size: 15px;
+            color: #ffffff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Changement du style des placeholders (textes indicatifs) */
+        ::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Option de la liste déroulante (pour que le texte reste visible sur fond blanc) */
+        select option {
+            background-color: #2c2541;
+            color: white;
+        }
+
+        /* Focus sur les éléments */
+        input:focus, select:focus, textarea:focus {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.28);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* Blocs pour sélections multiples et radios */
+        .grid-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .flex-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 6px;
+        }
+
+        .selection-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .selection-item input {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #764ba2; /* Couleur personnalisée pour les cases */
+        }
+
+        /* Bouton de soumission avec dégradé premium */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.95;
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive design pour les écrans de smartphones */
+        @media (max-width: 580px) {
+            .form-group.row {
+                flex-direction: column;
+                gap: 22px;
+            }
+            .grid-options {
+                grid-template-columns: 1fr;
+            }
+            .form-container {
+                padding: 25px 20px;
+            }
+            body {
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Créer un Compte</h2>
+        
+        <form action="#" method="POST">
+            
+            <!-- Nom et Prénom -->
+            <div class="form-group row">
+                <div class="col">
+                    <label for="lastname">Nom</label>
+                    <input type="text" id="lastname" name="lastname" placeholder="Dupont" required>
+                </div>
+                <div class="col">
+                    <label for="firstname">Prénom</label>
+                    <input type="text" id="firstname" name="firstname" placeholder="Jean" required>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Adresse Électronique (Email)</label>
+                <input type="email" id="email" name="email" placeholder="exemple@domaine.com" required>
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" placeholder="Minimum 8 caractères" required>
+            </div>
+
+            <!-- Téléphone et Date de naissance -->
+            <div class="form-group row">
+                <div class="col">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+229 00 00 00 00">
+                </div>
+                <div class="col">
+                    <label for="birthdate">Date de naissance</label>
+                    <input type="date" id="birthdate" name="birthdate" required>
+                </div>
+            </div>
+
+            <!-- Genre (Boutons Radio) -->
+            <div class="form-group">
+                <label>Genre</label>
+                <div class="flex-options">
+                    <label class="selection-item">
+                        <input type="radio" name="gender" value="homme" checked> Homme
+                    </label>
+                    <label class="selection-item">
+                        <input type="radio" name="gender" value="femme"> Femme
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pays (Menu déroulant) -->
+            <div class="form-group">
+                <label for="country">Pays de résidence</label>
+                <select id="country" name="country">
+                    <option value="benin">Bénin</option>
+                    <option value="france">France</option>
+                    <option value="canada">Canada</option>
+                    <option value="cote-divoire">Côte d'Ivoire</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+
+            <!-- NOUVEAU : Centres d'intérêt (Cases à cocher) -->
+            <div class="form-group">
+                <label>Vos centres d'intérêt principaux</label>
+                <div class="grid-options">
+                    <label class="selection-item">
+                        <input type="checkbox" name="interests" value="tech"> Technologie / Informatique
+                    </label>
+                    <label class="selection-item">
+                        <input type="checkbox" name="interests" value="art"> Arts / Dessin / Manga
+                    </label>
+                    <label class="selection-item">
+                        <input type="checkbox" name="interests" value="gaming"> Jeux Vidéo / Gaming
+                    </label>
+                    <label class="selection-item">
+                        <input type="checkbox" name="interests" value="sport"> Sport / Bien-être
+                    </label>
+                </div>
+            </div>
+
+            <!-- NOUVEAU : Niveau d'expérience (Boutons Radio) -->
+            <div class="form-group">
+                <label>Niveau d'expérience globale</label>
+                <div class="flex-options">
+                    <label class="selection-item">
+                        <input type="radio" name="experience" value="debutant" checked> Débutant
+                    </label>
+                    <label class="selection-item">
+                        <input type="radio" name="experience" value="intermediaire"> Intermédiaire
+                    </label>
+                    <label class="selection-item">
+                        <input type="radio" name="experience" value="expert"> Expert
+                    </label>
+                </div>
+            </div>
+
+            <!-- NOUVEAU : Canal d'acquisition -->
+            <div class="form-group">
+                <label for="discovery">Comment nous avez-vous connu ?</label>
+                <select id="discovery" name="discovery">
+                    <option value="social">Réseaux Sociaux</option>
+                    <option value="friend">Bouche-à-oreille / Un ami</option>
+                    <option value="search">Recherche Google</option>
+                    <option value="ads">Publicité en ligne</option>
+                </select>
+            </div>
+
+            <!-- Biographie / Message -->
+            <div class="form-group">
+                <label for="bio">Présentez-vous brièvement (optionnel)</label>
+                <textarea id="bio" name="bio" placeholder="Racontez-nous en quelques mots votre parcours..."></textarea>
+            </div>
+
+            <!-- Case à cocher (Conditions d'utilisation) -->
+            <div class="form-group" style="margin-top: 25px;">
+                <label class="selection-item">
+                    <input type="checkbox" name="terms" required> J'accepte les conditions d'utilisation
+                </label>
+            </div>
+
+            <!-- Bouton d'envoi -->
+            <button type="submit" class="btn-submit">S'inscrire</button>
+
+        </form>
+    </div>
+
+</body>
+</html>
